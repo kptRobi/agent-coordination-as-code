@@ -1,0 +1,11 @@
+# All names here are fictional.
+id: demo
+timezone: Europe/London
+language: English
+version: "1.0"
+
+users:
+  - id: alex
+    name: Alex
+  - id: sam
+    name: Sam

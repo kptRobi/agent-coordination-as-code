@@ -1,0 +1,19 @@
+# An agent id is always <assistant>-<user>, so every write can be traced to
+# both the tool that made it and the person it was made for.
+agents:
+  - id: claude-alex
+    provider: anthropic
+    user: alex
+    role: personal-assistant
+  - id: chatgpt-alex
+    provider: openai
+    user: alex
+    role: personal-assistant
+  - id: claude-sam
+    provider: anthropic
+    user: sam
+    role: personal-assistant
+  - id: scout-alex
+    provider: anthropic
+    user: alex
+    role: scheduled-worker

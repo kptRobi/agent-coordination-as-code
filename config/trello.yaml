@@ -1,0 +1,10 @@
+board: Shared tasks
+lists:
+  - {name: This week, purpose: Tasks for the current week}
+  - {name: Backlog, purpose: Agreed tasks without a date}
+  - {name: Waiting, purpose: Blocked on a person or an outside answer}
+  - {name: Done, purpose: Completed and confirmed tasks}
+guide_card:
+  name: How agents use this board
+  template: trello/guide_card.md
+  list: Backlog

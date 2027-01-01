@@ -1,0 +1,28 @@
+# mode: managed  the repo owns the content; a manual edit is reported as drift
+# mode: seed     created once from the template; people and agents own it afterwards
+shared:
+  root: Shared memory
+  folders:
+    - {id: system, name: System}
+    - {id: topics, name: Topics}
+    - {id: archive, name: Archive}
+  documents:
+    - {id: start-here, name: 00_START_HERE, template: start_here.md, mode: managed}
+    - {id: about-us, name: 01_ABOUT_US, template: about_us.md, mode: seed}
+    - {id: now, name: 02_NOW, template: now.md, mode: seed}
+    - {id: inbox, name: 03_INBOX, template: inbox.md, mode: seed}
+    - {id: journal, name: 04_JOURNAL, template: journal.md, mode: seed}
+    - {id: system-index, name: 00_SYSTEM_INDEX, template: system/index.md, mode: managed, folder: system}
+    - {id: proc-agents, name: AGENTS, template: system/agents.md, mode: managed, folder: system}
+    - {id: proc-tasks, name: TASKS, template: system/tasks.md, mode: managed, folder: system}
+    - {id: proc-memory, name: MEMORY, template: system/memory.md, mode: managed, folder: system}
+    - {id: topics-index, name: 00_TOPICS_INDEX, template: topics/index.md, mode: seed, folder: topics}
+
+# One private root per user, created in that user's own Drive account with
+# `--scope private:<user>`.
+private:
+  root: Private assistant memory
+  folders: []
+  documents:
+    - {id: private-now, name: 02_NOW_PRIVATE, template: private/now.md, mode: seed}
+    - {id: private-notes, name: 10_NOTES, template: private/notes.md, mode: seed}

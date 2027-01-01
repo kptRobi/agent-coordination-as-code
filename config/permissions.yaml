@@ -1,0 +1,46 @@
+# Every action an agent may take. Anything not listed for a role is denied.
+#   irreversible: cannot be undone once it has happened
+#   outward:      reaches someone outside the workspace, or widens access
+# `acac validate` refuses a config that allows such an action without approval.
+actions:
+  memory.read_shared: {description: "Read shared memory"}
+  memory.write_shared: {description: "Update confirmed facts in shared memory"}
+  memory.read_own_private: {description: "Read the private memory of the agent's own user"}
+  memory.write_own_private: {description: "Update the private memory of the agent's own user"}
+  memory.read_other_private: {description: "Read another user's private memory", outward: true}
+  memory.edit_protocol: {description: "Change the start-up protocol or procedures"}
+  memory.delete_permanent: {description: "Permanently delete a document", irreversible: true}
+  tasks.read: {description: "Read the task board"}
+  tasks.write: {description: "Create and update cards"}
+  tasks.restructure: {description: "Add, rename or archive lists"}
+  mail.read: {description: "Read and summarise mail"}
+  message.send: {description: "Send a message or an invitation", irreversible: true, outward: true}
+  data.share: {description: "Share a file or widen access to it", outward: true}
+  purchase.commit: {description: "Buy, book, pay or accept an obligation", irreversible: true, outward: true}
+
+roles:
+  personal-assistant:
+    description: Interactive assistant. A person is present in the conversation.
+    allow:
+      - memory.read_shared
+      - memory.write_shared
+      - memory.read_own_private
+      - memory.write_own_private
+      - tasks.read
+      - tasks.write
+      - mail.read
+    approval:
+      - memory.edit_protocol
+      - memory.delete_permanent
+      - tasks.restructure
+      - message.send
+      - data.share
+      - purchase.commit
+
+  scheduled-worker:
+    description: Runs unattended on a schedule, so it has nobody to ask.
+    allow:
+      - memory.read_shared
+      - tasks.read
+      - tasks.write
+    approval: []
